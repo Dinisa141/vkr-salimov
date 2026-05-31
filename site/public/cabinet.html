@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — ПроРепетиторов</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/logo.svg" alt="" width="40" height="40">
+        ПроРепетиторов
+      </a>
+      <form class="header-search" action="/" method="get" role="search">
+        <div class="search-autocomplete">
+          <input type="search" name="q" placeholder="Поиск: предмет, имя, город..." autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-sm">Найти</button>
+      </form>
+      <nav class="header-nav">
+        <a href="/">Главная</a>
+        <a href="/bot.html">Чат-бот</a>
+        <a href="/about.html">О проекте</a>
+      </nav>
+      <div class="header-actions header-actions-end" id="auth-user">
+        <a href="/" class="btn-text">На главную</a>
+        <a href="/admin.html" class="btn-text" id="admin-link" hidden>Админ</a>
+        <button type="button" class="btn-text" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tutor-page cabinet-page">
+    <div class="container page-narrow">
+      <header class="cabinet-header">
+        <h1 id="cabinet-title">Личный кабинет</h1>
+        <p id="cabinet-subtitle" class="cabinet-subtitle muted">Загрузка...</p>
+      </header>
+
+      <nav class="cabinet-tabs" id="cabinet-tabs">
+        <button type="button" class="cabinet-tab active" data-tab="overview">Обзор</button>
+        <button type="button" class="cabinet-tab" data-tab="archive">Архив</button>
+        <button type="button" class="cabinet-tab" data-tab="favorites">Избранные репетиторы</button>
+        <button type="button" class="cabinet-tab" data-tab="messages">Сообщения <span id="msg-badge" class="tab-badge" hidden>0</span></button>
+      </nav>
+
+      <div class="tab-panel active" data-panel="overview">
+        <section class="panel profile-card" id="profile-card">
+          <p class="muted">Загрузка профиля...</p>
+        </section>
+
+        <section class="panel calendar-section" id="student-lessons-section">
+          <h2 id="lessons-title">Ближайшие занятия</h2>
+          <p id="lessons-desc" class="muted">Предстоящие записи. Отмена — с подтверждением.</p>
+          <div id="lessons-list" class="reviews-list"></div>
+        </section>
+
+        <section class="panel calendar-section" id="tutor-section" hidden>
+          <div id="tutor-schedule">
+            <h2>Расписание и свободные слоты</h2>
+            <p class="muted">Выберите день, отметьте свободные часы (00:00–23:00, время по МСК) и сохраните.</p>
+            <div class="schedule-layout">
+              <div class="schedule-cal">
+                <div id="tutor-cal-month" class="cal-widget"></div>
+                <div class="cal-legend">
+                  <span><i class="leg leg-free"></i> есть слоты</span>
+                  <span><i class="leg leg-busy"></i> есть занятия</span>
+                </div>
+              </div>
+              <div class="schedule-hours">
+                <h3 id="tutor-selected-day" class="slots-title">Выберите день</h3>
+                <div id="tutor-hour-grid" class="hour-grid-wrap"></div>
+                <div class="schedule-actions">
+                  <button type="button" class="btn-text" id="tutor-select-all">Все часы</button>
+                  <button type="button" class="btn-text" id="tutor-clear-all">Сбросить</button>
+                  <button type="button" class="btn" id="tutor-save-slots">Сохранить слоты</button>
+                </div>
+              </div>
+            </div>
+            <div class="template-block">
+              <button type="button" class="btn-text template-toggle" id="template-toggle">▾ Шаблон на несколько недель</button>
+              <div id="template-panel" class="template-panel" hidden>
+                <form id="template-form">
+                  <div class="filters-row filters-format">
+                    <span class="field-label">Дни</span>
+                    <label class="radio-pill"><input type="checkbox" name="days" value="1" checked><span>Пн</span></label>
+                    <label class="radio-pill"><input type="checkbox" name="days" value="2" checked><span>Вт</span></label>
+                    <label class="radio-pill"><input type="checkbox" name="days" value="3" checked><span>Ср</span></label>
+                    <label class="radio-pill"><input type="checkbox" name="days" value="4" checked><span>Чт</span></label>
+                    <label class="radio-pill"><input type="checkbox" name="days" value="5" checked><span>Пт</span></label>
+                  </div>
+                  <div class="filters-row template-hours" id="template-hours-row">
+                    <span class="field-label">Часы (МСК)</span>
+                  </div>
+                  <label class="field field-inline"><span>Недель</span><input type="number" name="weeks" value="4" min="1" max="8" style="width:4rem"></label>
+                  <button type="submit" class="btn btn-sm">Применить</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel calendar-section" id="bot-section">
+          <h2>Чат-бот</h2>
+          <p id="bot-desc" class="muted">
+            Привяжите аккаунт — занятия, поиск и <strong>напоминание за 30 минут</strong> до урока.
+            <a href="/bot.html">Подробнее о боте →</a>
+          </p>
+          <ol class="bot-steps">
+            <li>«Получить токен» → скопировать</li>
+            <li>В чат-боте: <code>/link токен</code></li>
+            <li>За 30 мин до занятия придёт напоминание (если аккаунт привязан)</li>
+          </ol>
+          <div class="token-row">
+            <button class="btn btn-sm" id="token-btn" type="button">Получить токен</button>
+            <button class="btn btn-sm btn-text" id="token-copy-btn" type="button" hidden>Скопировать</button>
+            <a href="/bot.html" class="btn btn-sm btn-text" id="bot-page-link">Открыть инструкцию</a>
+          </div>
+          <p class="muted token-row" id="token-out" hidden><code id="token-value"></code></p>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-panel="archive" hidden>
+        <section class="panel calendar-section">
+          <h2>Архив занятий</h2>
+          <p id="archive-desc" class="muted">Прошедшие и отменённые занятия.</p>
+          <div id="archive-list" class="reviews-list"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-panel="favorites" hidden>
+        <section class="panel calendar-section">
+          <h2>Избранные репетиторы</h2>
+          <div id="favorites-list" class="tutors-list"></div>
+          <p id="favorites-empty" class="muted" hidden>Добавляйте репетиторов в избранное на их странице или в поиске.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-panel="messages" hidden>
+        <section class="panel messages-panel">
+          <div class="messages-layout">
+            <aside class="messages-sidebar" id="conversations-list">
+              <p class="muted">Загрузка...</p>
+            </aside>
+            <div class="messages-thread" id="messages-thread">
+              <p id="messages-hint" class="muted messages-placeholder">Выберите диалог слева.</p>
+              <div id="thread-messages" class="thread-messages" hidden></div>
+              <form id="message-form" class="message-form" hidden>
+                <input type="hidden" name="toUserId" id="msg-to-id">
+                <label class="field"><span>Сообщение</span><textarea name="body" rows="3" required maxlength="2000"></textarea></label>
+                <button type="submit" class="btn btn-sm">Отправить</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>ПроРепетиторов</strong> · 2026</p></footer>
+
+  <div id="profile-edit-modal" class="modal-overlay">
+    <div class="modal profile-edit-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="profile-edit-close">&times;</button>
+      <h2>Редактирование профиля</h2>
+      <form id="profile-edit-form" class="profile-edit-form">
+        <div id="profile-edit-fields"></div>
+        <details class="password-block">
+          <summary>Сменить пароль</summary>
+          <label class="field"><span>Текущий пароль</span><input type="password" name="currentPassword"></label>
+          <label class="field"><span>Новый пароль</span><input type="password" name="newPassword" minlength="6"></label>
+        </details>
+        <div class="confirm-actions">
+          <button type="button" class="btn-text" id="profile-edit-cancel">Отмена</button>
+          <button type="submit" class="btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/avatars.js"></script>
+  <script src="/js/register-data.js"></script>
+  <script src="/js/calendar-ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/favorites-ui.js"></script>
+  <script src="/js/cabinet.js"></script>
+  <script src="/js/tutor-schedule.js"></script>
+</body>
+</html>

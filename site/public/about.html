@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О проекте — ПроРепетиторов</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/logo.svg" alt="" width="40" height="40">
+        ПроРепетиторов
+      </a>
+      <form class="header-search" action="/" method="get" role="search">
+        <div class="search-autocomplete">
+          <input type="search" name="q" placeholder="Поиск: предмет, имя, город..." autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-sm">Найти</button>
+      </form>
+      <nav class="header-nav">
+        <a href="/">Главная</a>
+        <a href="/bot.html">Чат-бот</a>
+        <a href="/about.html" aria-current="page">О проекте</a>
+        <a href="/cabinet.html">Кабинет</a>
+      </nav>
+      <div class="header-actions header-actions-end" id="auth-guest">
+        <button type="button" class="btn-text" data-modal="login-modal">Вход</button>
+      </div>
+      <div class="header-actions header-actions-end" id="auth-user" hidden>
+        <a href="/cabinet.html" class="btn-profile">Профиль</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="info-page">
+    <div class="container page-narrow">
+      <h1>О проекте «ПроРепетиторов»</h1>
+      <p class="lead">
+        Веб-сервис для планирования занятий с репетиторами: поиск преподавателя, запись по календарю,
+        личные кабинеты для учеников и репетиторов, отзывы и интеграция с чат-ботом.
+      </p>
+
+      <section class="panel">
+        <h2>Цель и задачи</h2>
+        <p>
+          Сервис автоматизирует согласование расписания и снижает нагрузку на ручную переписку.
+          Репетитор задаёт свободные слоты, ученик записывается в удобное время,
+          все стороны видят актуальное расписание в личном кабинете.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Реализованный функционал</h2>
+        <ul class="info-list">
+          <li>Регистрация и вход с ролями: ученик и репетитор</li>
+          <li>Поиск и рекомендации репетиторов по предметам и предпочтениям</li>
+          <li>Календарь записи и управление занятостью репетитора</li>
+          <li>Избранные репетиторы, архив занятий, внутренние сообщения</li>
+          <li>Отзывы с пересчётом рейтинга</li>
+          <li>Чат-бот: занятия, поиск, запись, отмена, напоминания за 30 минут</li>
+          <li>Административная панель для просмотра пользователей и занятий</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Технологии</h2>
+        <p>
+          <strong>Сервер:</strong> Node.js, Express, PostgreSQL, REST API, сессии и JWT для бота.<br>
+          <strong>Клиент:</strong> HTML, CSS, JavaScript (без фреймворков).<br>
+          <strong>Чат-бот:</strong> Python, aiogram 3, интеграция через HTTP API.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Автор</h2>
+        <p>
+          Выпускная квалификационная работа. Проект разработан в рамках подготовки специалиста
+          в области информационных систем и программирования.
+        </p>
+        <p><a href="/" class="btn btn-sm">На главную</a> <a href="/bot.html" class="btn btn-sm btn-text">Чат-бот</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><p><strong>ПроРепетиторов</strong> · 2026</p></footer>
+
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close-modal="login-modal">×</button>
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label class="field"><span>Email</span><input type="email" name="email" required></label>
+        <label class="field"><span>Пароль</span><input type="password" name="password" required></label>
+        <button type="submit" class="btn btn-block">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

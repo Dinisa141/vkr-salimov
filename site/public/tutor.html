@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Репетитор — ПроРепетиторов</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/logo.svg" alt="" width="40" height="40">
+        ПроРепетиторов
+      </a>
+      <form class="header-search" action="/" method="get" role="search">
+        <div class="search-autocomplete">
+          <input type="search" name="q" placeholder="Поиск: предмет, имя, город..." autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-sm">Найти</button>
+      </form>
+      <nav class="header-nav">
+        <a href="/">Поиск</a>
+        <a href="/cabinet.html">Кабинет</a>
+      </nav>
+      <div class="header-actions header-actions-end" id="auth-guest">
+        <button type="button" class="btn-text" data-modal="login-modal">Вход</button>
+        <button type="button" class="btn btn-sm" id="register-btn">Регистрация</button>
+      </div>
+      <div class="header-actions header-actions-end" id="auth-user" hidden>
+        <a href="/cabinet.html" class="btn-profile" id="profile-btn">Профиль</a>
+        <button type="button" class="btn-text" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tutor-page">
+    <div class="container page-narrow">
+      <a href="/" class="back-link">← К поиску</a>
+
+      <section class="panel tutor-profile">
+        <img id="tutor-photo" class="tutor-profile-photo" src="" alt="" width="200" height="200">
+        <div class="tutor-profile-body">
+          <div class="tutor-name-row">
+            <h1 id="tutor-name"></h1>
+            <button type="button" class="fav-btn" id="tutor-fav-btn" title="В избранное">☆</button>
+          </div>
+          <p id="tutor-subject" class="tutor-subject"></p>
+          <div id="tutor-meta" class="tutor-meta"></div>
+          <p id="tutor-format" class="tutor-format"></p>
+          <div id="tutor-about" class="tutor-about-full"></div>
+        </div>
+      </section>
+
+      <section class="panel calendar-section">
+        <h2>Запись на занятие</h2>
+        <p class="muted">Выберите день и час (00:00–23:00), затем подтвердите запись. Нужен аккаунт ученика. Время — по Москве (МСК).</p>
+        <p id="booking-role-hint" class="booking-role-hint" hidden></p>
+        <div class="schedule-layout schedule-layout-book">
+          <div class="schedule-cal">
+            <div id="book-cal-month" class="cal-widget"></div>
+            <div class="cal-legend">
+              <span><i class="leg leg-free"></i> свободные слоты</span>
+              <span><i class="leg leg-busy"></i> занято</span>
+            </div>
+          </div>
+          <div class="schedule-hours">
+            <h3 id="selected-day-title" class="slots-title">Выберите день</h3>
+            <div id="time-slots" class="hour-grid-wrap"></div>
+            <p id="booking-hint" class="booking-hint muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reviews-section">
+        <h2>Отзывы <span id="reviews-count" class="badge-muted"></span></h2>
+
+        <div id="review-form-wrap" class="review-form-wrap" hidden>
+          <h3 class="review-form-title">Ваш отзыв</h3>
+          <form id="review-form" class="review-form">
+            <div class="star-picker" id="star-picker" role="group" aria-label="Оценка">
+              <button type="button" class="star-pick" data-value="1" aria-label="1 звезда">★</button>
+              <button type="button" class="star-pick" data-value="2" aria-label="2 звезды">★</button>
+              <button type="button" class="star-pick" data-value="3" aria-label="3 звезды">★</button>
+              <button type="button" class="star-pick" data-value="4" aria-label="4 звезды">★</button>
+              <button type="button" class="star-pick" data-value="5" aria-label="5 звёзд">★</button>
+            </div>
+            <input type="hidden" name="rating" id="review-rating" value="5" required>
+            <label class="field">
+              <span>Текст отзыва</span>
+              <textarea name="text" rows="4" placeholder="Расскажите, как проходили занятия..." required minlength="5"></textarea>
+            </label>
+            <button type="submit" class="btn">Опубликовать отзыв</button>
+          </form>
+        </div>
+
+        <p id="review-login-hint" class="muted review-hint" hidden>
+          <button type="button" class="btn-text" data-modal="login-modal">Войдите</button>, чтобы оставить отзыв.
+        </p>
+        <p id="review-done-hint" class="muted review-hint" hidden>Вы уже оставили отзыв этому репетитору. Спасибо!</p>
+
+        <div id="reviews-list" class="reviews-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>ПроРепетиторов</strong> · 2026</p>
+  </footer>
+
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close-modal="login-modal">×</button>
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label class="field"><span>Email</span><input type="email" name="email" required></label>
+        <label class="field"><span>Пароль</span><input type="password" name="password" required></label>
+        <button type="submit" class="btn btn-block">Войти</button>
+      </form>
+      <p class="muted" style="margin-top:0.75rem"><a href="/">Регистрация — на главной</a></p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/calendar-ui.js"></script>
+  <script src="/js/register-data.js"></script>
+  <script src="/js/register-wizard.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/favorites-ui.js"></script>
+  <script src="/js/avatars.js"></script>
+  <script src="/js/tutor.js"></script>
+</body>
+</html>

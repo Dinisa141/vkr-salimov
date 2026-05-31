@@ -1,0 +1,24 @@
+# секреты
+.env
+.env.local
+
+# зависимости
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# локальные данные
+bot/data/
+site/public/uploads/
+
+# мусор системы
+.DS_Store
+Thumbs.db
+
+# диплом и чертежи — не в репозиторий
+docs/
+*.docx
+*.doc
+*.pdf

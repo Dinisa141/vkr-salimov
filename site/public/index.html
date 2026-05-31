@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПроРепетиторов — планирование занятий</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/logo.svg" alt="" width="40" height="40">
+        ПроРепетиторов
+      </a>
+
+      <form class="header-search" id="header-search" action="/" role="search">
+        <div class="search-autocomplete">
+          <input type="search" name="q" id="header-q" placeholder="Поиск: предмет, имя, город..." autocomplete="off">
+          <div id="search-suggestions" class="search-suggestions" hidden></div>
+        </div>
+        <button type="submit" class="btn btn-sm">Найти</button>
+      </form>
+
+      <div class="header-actions" id="auth-guest">
+        <button type="button" class="btn-text" id="login-btn" data-modal="login-modal">Вход</button>
+        <button type="button" class="btn btn-sm" id="register-btn">Регистрация</button>
+      </div>
+      <div class="header-actions" id="auth-user" hidden>
+        <a href="/cabinet.html" class="btn-profile" id="profile-btn" title="Профиль">Профиль</a>
+        <button type="button" class="btn-text" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главная (по умолчанию) -->
+    <div id="home-content">
+      <section class="hero">
+        <div class="container">
+          <h1 id="hero-title">ПроРепетиторов</h1>
+          <p id="hero-text">
+            Веб-сервис для планирования занятий, ведения расписания
+            и контроля занятости репетиторов. Удобно — в браузере и через чат-бот.
+          </p>
+          <p id="hero-hint" class="hero-hint">Найдите репетитора в поиске, запишитесь на удобное время и оставьте отзыв после занятий.</p>
+          <div class="quick-links" id="hero-quick-links">
+            <a href="#recommended">Рекомендации</a>
+            <a href="/cabinet.html#favorites">Избранные</a>
+            <a href="/cabinet.html">Личный кабинет</a>
+            <a href="/bot.html">Чат-бот</a>
+            <a href="/about.html">О проекте</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommended" class="results-section" hidden>
+        <div class="container">
+          <h2>Рекомендованные репетиторы</h2>
+          <div id="recommended-list" class="tutors-list"></div>
+          <p id="recommended-empty" class="empty-msg" hidden>
+            Репетиторы не найдены. Попробуйте поиск выше.
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="features-section">
+        <div class="container">
+          <h2>Возможности</h2>
+          <div class="features">
+            <article class="card">
+              <h3>Расписание</h3>
+              <p>Создание и редактирование занятий, привязка к репетитору и ученику, просмотр календаря.</p>
+            </article>
+            <article class="card">
+              <h3>Занятость</h3>
+              <p>Контроль загрузки репетиторов: свободные окна, занятые слоты, обзор нагрузки.</p>
+            </article>
+            <article class="card">
+              <h3>Чат-бот</h3>
+              <p>Запись и уточнение времени через мессенджер — без лишних звонков и переписок.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="container">
+          <h2>О сервисе</h2>
+          <p>
+            «ПроРепетиторов» помогает репетиторам и ученикам согласовывать расписание без лишней переписки.
+            Найдите репетитора через поиск, уточните фильтры и запишитесь на удобное время в календаре.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Фильтры — только после «Найти» в шапке -->
+    <section class="search-section" id="search-panel" hidden>
+      <div class="container">
+        <h2 class="section-title">Уточните поиск</h2>
+        <form id="search-form" class="filters">
+          <div class="filters-row">
+            <label class="field">
+              <span>Предмет</span>
+              <select name="subject" id="filter-subject">
+                <option value="">Все предметы</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Стаж от (лет)</span>
+              <select name="experience">
+                <option value="">Любой</option>
+                <option value="1">1+</option>
+                <option value="3">3+</option>
+                <option value="5">5+</option>
+                <option value="10">10+</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Цена до (₽)</span>
+              <input type="number" name="priceMax" min="500" step="100" placeholder="Напр. 2000">
+            </label>
+          </div>
+
+          <div class="filters-row filters-format">
+            <span class="field-label">Формат</span>
+            <label class="radio-pill">
+              <input type="radio" name="format" value="" checked>
+              <span>Любой</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="format" value="online">
+              <span>Онлайн</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="format" value="offline">
+              <span>Оффлайн</span>
+            </label>
+            <label class="field field-city" id="city-field" hidden>
+              <span>Город</span>
+              <input type="text" name="city" placeholder="Например, Москва">
+            </label>
+          </div>
+
+          <button type="submit" class="btn">Показать репетиторов</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Репетиторы — только после отправки фильтров -->
+    <section class="results-section" id="results-panel" hidden>
+      <div class="container">
+        <h2>Репетиторы</h2>
+        <div id="tutors-list" class="tutors-list"></div>
+        <p id="tutors-empty" class="empty-msg" hidden>По вашему запросу никого не найдено. Измените фильтры.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>ПроРепетиторов</strong> · 2026 · Дипломный проект</p>
+  </footer>
+
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close-modal="login-modal" aria-label="Закрыть">×</button>
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-block">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" data-close-modal="register-modal" aria-label="Закрыть">×</button>
+
+      <div class="reg-step" data-step="1">
+        <h2>Регистрация</h2>
+        <p class="muted reg-step-desc">Шаг 1 — основные данные</p>
+        <form id="register-form-step1">
+          <label class="field">
+            <span>Имя</span>
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input type="password" name="password" required autocomplete="new-password" minlength="6">
+          </label>
+          <fieldset class="role-fieldset">
+            <legend>Вы регистрируетесь как</legend>
+            <label class="radio-pill"><input type="radio" name="role" value="student" required><span>🎓 Ученик</span></label>
+            <label class="radio-pill"><input type="radio" name="role" value="tutor"><span>👨‍🏫 Репетитор</span></label>
+          </fieldset>
+          <button type="submit" class="btn btn-block">Далее →</button>
+        </form>
+      </div>
+
+      <div class="reg-step" data-step="student-subjects" hidden>
+        <h2>Какие предметы интересуют?</h2>
+        <p class="muted reg-step-desc">Шаг 2 — выберите один или несколько</p>
+        <div id="student-subjects-picker" class="chip-grid"></div>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="1">← Назад</button>
+          <button type="button" class="btn" id="student-subjects-next">Далее →</button>
+        </div>
+      </div>
+
+      <div class="reg-step" data-step="student-goal" hidden>
+        <h2>Цель и формат занятий</h2>
+        <p class="muted reg-step-desc">Шаг 3</p>
+        <p class="field-label">Для чего учитесь?</p>
+        <div id="goal-picker" class="chip-grid"></div>
+        <p class="field-label">Формат</p>
+        <div id="student-format-picker" class="chip-grid"></div>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="student-subjects">← Назад</button>
+          <button type="button" class="btn" id="student-goal-next">Далее →</button>
+        </div>
+      </div>
+
+      <div class="reg-step" data-step="student-city" hidden>
+        <h2>📍 Ваш город</h2>
+        <p class="muted reg-step-desc">Для очных занятий — начните вводить название</p>
+        <div class="city-autocomplete">
+          <input type="text" id="student-city-input" placeholder="Например, мос..." autocomplete="off">
+          <input type="hidden" id="student-city-value">
+          <div id="student-city-list" class="city-suggestions" hidden></div>
+        </div>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="student-goal">← Назад</button>
+          <button type="button" class="btn" id="student-city-submit">Завершить регистрацию</button>
+        </div>
+      </div>
+
+      <div class="reg-step" data-step="tutor-subjects" hidden>
+        <h2>Какие предметы преподаёте?</h2>
+        <p class="muted reg-step-desc">Шаг 2</p>
+        <div id="tutor-subjects-picker" class="chip-grid"></div>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="1">← Назад</button>
+          <button type="button" class="btn" id="tutor-subjects-next">Далее →</button>
+        </div>
+      </div>
+
+      <div class="reg-step" data-step="tutor-profile" hidden>
+        <h2>Профиль репетитора</h2>
+        <p class="muted reg-step-desc">Шаг 3</p>
+        <label class="field"><span>ФИО</span><input type="text" id="tutor-full-name" placeholder="Фамилия Имя"></label>
+        <label class="field"><span>Стаж (лет)</span><input type="number" id="tutor-experience" min="0" value="0"></label>
+        <p class="field-label">Формат</p>
+        <div id="tutor-format-picker" class="chip-grid"></div>
+        <label class="field"><span>Цена за урок (₽)</span><input type="number" id="tutor-price" min="0" step="100" value="1500"></label>
+        <label class="field"><span>О себе (кратко)</span><input type="text" id="tutor-about"></label>
+        <label class="field"><span>О себе (подробно)</span><textarea id="tutor-about-full" rows="3"></textarea></label>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="tutor-subjects">← Назад</button>
+          <button type="button" class="btn" id="tutor-profile-next">Далее →</button>
+        </div>
+      </div>
+
+      <div class="reg-step" data-step="tutor-city" hidden>
+        <h2>📍 Город для очных занятий</h2>
+        <div class="city-autocomplete">
+          <input type="text" id="tutor-city-input" placeholder="Начните вводить..." autocomplete="off">
+          <input type="hidden" id="tutor-city-value">
+          <div id="tutor-city-list" class="city-suggestions" hidden></div>
+        </div>
+        <div class="reg-nav">
+          <button type="button" class="btn-text" data-reg-back="tutor-profile">← Назад</button>
+          <button type="button" class="btn" id="tutor-city-submit">Завершить регистрацию</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/avatars.js"></script>
+  <script src="/js/register-data.js"></script>
+  <script src="/js/register-wizard.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/favorites-ui.js"></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

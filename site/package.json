@@ -1,0 +1,22 @@
+{
+  "name": "prorepetitorov",
+  "version": "1.0.0",
+  "description": "ПроРепетиторов — планирование занятий",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "seed:tutors": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "connect-pg-simple": "^10.0.0",
+    "express-session": "^1.18.2"
+  }
+}
